@@ -1,13 +1,77 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traduction de clips — Test</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h1 id="title">test</h1>
+  <main class="card">
+    <h1>Traduction de clip</h1>
+    <p class="subtitle">0,50 € par tranche de 20 secondes (max 3 min)</p>
+
+    <div class="control-group">
+      <div class="label-row">
+        <label for="duration-range">Durée de la vidéo</label>
+        <span id="duration-formatted">20 s</span>
+      </div>
+
+      <input
+        type="range"
+        id="duration-range"
+        min="0"
+        max="180"
+        step="1"
+        value="20"
+      />
+
+      <div class="input-row">
+        <button type="button" id="minus-btn" class="step-btn">-20 s</button>
+        <div class="number-wrap">
+          <input
+            type="number"
+            id="duration-input"
+            min="0"
+            max="180"
+            value="20"
+          />
+          <span>sec</span>
+        </div>
+        <button type="button" id="plus-btn" class="step-btn">+20 s</button>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="summary-row">
+        <span>Tranche facturée</span>
+        <strong id="tier-label">0–20 s</strong>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <strong id="price-display">0,50 €</strong>
+      </div>
+    </div>
+
+    <fieldset class="payment-choice">
+      <legend>Moyen de paiement</legend>
+      <label class="radio-option">
+        <input type="radio" name="payment" value="stripe" checked />
+        Stripe (Carte)
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="payment" value="paypal" />
+        PayPal
+      </label>
+    </fieldset>
+
+    <button type="button" id="order-btn" class="order-btn">
+      Passer commande
+    </button>
+
+    <p id="status-msg" class="status-msg" aria-live="polite"></p>
+  </main>
+
   <script src="script.js"></script>
 </body>
 </html>
